@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel Raj Inn Moradabad | Luxury • Comfort • Hospitality</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --card: #141418;
+      --gold: #d4af37;
+      --gold-light: #f3d982;
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
+      --border: rgba(212, 175, 55, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .brand-font { font-family: 'Cinzel', serif; }
+
+    /* Top Promo Ribbon */
+    .promo-bar {
+      background: linear-gradient(90deg, #b8860b, #f3d982, #b8860b);
+      color: #0b0b0d;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 11, 13, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo-wrap { display: flex; align-items: center; gap: 10px; }
+    .crown-badge {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.1rem;
+      background: radial-gradient(circle, #1f1b10 0%, #0b0b0d 100%);
+    }
+    .brand-title { font-size: 1.05rem; color: var(--gold-light); letter-spacing: 0.8px; }
+    .brand-sub { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; }
+    .nav-btn {
+      background: var(--gold); color: #0b0b0d; text-decoration: none;
+      padding: 8px 14px; border-radius: 6px; font-weight: 700; font-size: 0.82rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 48px 20px 40px;
+      text-align: center;
+      background: radial-gradient(circle at top, rgba(212, 175, 55, 0.16), transparent 65%);
+      border-bottom: 1px solid var(--border);
+    }
+    .pill {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: 1.95rem;
+      line-height: 1.25;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .tagline {
+      font-style: italic;
+      color: var(--gold-light);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      max-width: 520px;
+      margin: 0 auto 24px;
+    }
+    .cta-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, #d4af37, #f3d982);
+      color: #0b0b0d;
+      padding: 13px 22px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-outline {
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 13px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+
+    /* Section Container */
+    .section { padding: 40px 20px; max-width: 960px; margin: 0 auto; }
+    .sec-title { text-align: center; font-size: 1.45rem; color: var(--gold-light); margin-bottom: 6px; }
+    .sec-sub { text-align: center; color: var(--muted); font-size: 0.86rem; margin-bottom: 26px; }
+
+    /* Rooms Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .room-badge {
+      font-size: 0.72rem; color: var(--gold); text-transform: uppercase;
+      letter-spacing: 1px; font-weight: 700; margin-bottom: 6px;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; color: #fff; }
+    .features { list-style: none; margin: 12px 0 18px; font-size: 0.85rem; color: var(--muted); }
+    .features li { margin-bottom: 6px; }
+    .features li::before { content: "✦ "; color: var(--gold); }
+    .card-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .price { font-weight: 700; color: var(--gold-light); font-size: 1rem; }
+    .price small { font-size: 0.72rem; color: var(--muted); font-weight: 400; }
+    .book-sm {
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Amenities */
+    .amenities {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media(min-width: 640px) { .amenities { grid-template-columns: repeat(4, 1fr); } }
+    .amenity-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      font-size: 0.84rem;
+    }
+    .amenity-box span { display: block; font-size: 1.3rem; margin-bottom: 4px; }
+
+    /* Direct Booking Form */
+    .booking-box {
+      background: linear-gradient(180deg, #16161b 0%, #101014 100%);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 24px 20px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 0.8rem; color: var(--gold-light); margin-bottom: 5px; font-weight: 600; }
+    input, select {
+      width: 100%; padding: 11px 12px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: #0b0b0d; color: #fff; font-size: 0.9rem;
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .promo-note {
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px dashed var(--gold);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 20px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      background: #08080a;
+    }
+    footer p { margin-bottom: 6px; }
+    footer a { color: var(--gold-light); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <div class="promo-bar">
+    👑 DIRECT BOOKING OFFER: Use Code <u>ARORAS</u> & Get 20% OFF Your Stay!
+  </div>
+
+  <header>
+    <div class="logo-wrap">
+      <div class="crown-badge">R</div>
+      <div>
+        <div class="brand-title brand-font">HOTEL RAJ INN</div>
+        <div class="brand-sub">Moradabad • Luxury Stay</div>
+      </div>
+    </div>
+    <a href="#book" class="nav-btn">Book Direct</a>
+  </header>
+
+  <section class="hero">
+    <div class="pill">Luxury • Comfort • Hospitality</div>
+    <h1>Welcome to <span>Hotel Raj Inn</span> Moradabad</h1>
+    <div class="tagline">“Every stay, a memory worth keeping.”</div>
+    <p>Experience modern luxury, warm hospitality, and zero-commission direct room reservations in the heart of Moradabad.</p>
+    <div class="cta-group">
+      <a href="#book" class="btn-primary">Reserve Room on WhatsApp</a>
+      <a href="tel:+919997564999" class="btn-outline">📞 Call: 99975 64999</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="sec-title">Signature Rooms & Suites</h2>
+    <p class="sec-sub">Direct bookings get priority check-in & exclusive 20% discount with code ARORAS</p>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="room-badge">Most Popular</div>
+          <h3>Deluxe Executive Room</h3>
+          <ul class="features">
+            <li>King-Size Plush Bed & Ambient LED Lighting</li>
+            <li>High-Speed Free Wi-Fi & Smart LED TV</li>
+            <li>24/7 Room Service & Tea/Coffee Maker</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <div class="price">Best Direct Rate <small>/ night</small></div>
+          <button class="book-sm" onclick="selectRoom('Deluxe Executive Room')">Select Room</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="room-badge">Premium Comfort</div>
+          <h3>Super Deluxe Luxury Room</h3>
+          <ul class="features">
+            <li>Spacious Interior with Modern Glass Facade View</li>
+            <li>Work Desk, Lounge Seating & Luxury Bath</li>
+            <li>Complimentary Breakfast Option Available</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <div class="price">20% Off Direct <small>/ night</small></div>
+          <button class="book-sm" onclick="selectRoom('Super Deluxe Luxury Room')">Select Room</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="room-badge">Royal Experience</div>
+          <h3>Raj Inn Royal Suite</h3>
+          <ul class="features">
+            <li>Grand Suite for Families & Business VIPs</li>
+            <li>Dedicated Living Area & Premium Hospitality</li>
+            <li>Priority Late Check-Out (Subject to Availability)</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <div class="price">VIP Tariff <small>/ night</small></div>
+          <button class="book-sm" onclick="selectRoom('Raj Inn Royal Suite')">Select Room</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 10px;">
+    <h2 class="sec-title">Hotel Amenities</h2>
+    <p class="sec-sub">Designed for business travelers, families, and weekend stays in Moradabad</p>
+    <div class="amenities">
+      <div class="amenity-box"><span>📶</span>High-Speed Wi-Fi</div>
+      <div class="amenity-box"><span>🅿️</span>Secure Parking</div>
+      <div class="amenity-box"><span>🍽️</span>In-Room Dining</div>
+      <div class="amenity-box"><span>🛎️</span>24×7 Front Desk</div>
+    </div>
+  </section>
+
+  <section class="section" id="book">
+    <h2 class="sec-title">Instant Direct Reservation</h2>
+    <p class="sec-sub">Zero third-party commission • Instant confirmation via WhatsApp</p>
+    <div class="booking-box">
+      <div class="promo-note">
+        🎁 Promo Code <strong>ARORAS</strong> pre-applied for 20% Direct Discount!
+      </div>
+      <form onsubmit="sendWhatsAppBooking(event)">
+        <div class="form-group">
+          <label>Guest Full Name</label>
+          <input type="text" id="guestName" placeholder="Enter your name" required />
+        </div>
+        <div class="form-group">
+          <label>Room Category</label>
+          <select id="roomType">
+            <option value="Deluxe Executive Room">Deluxe Executive Room</option>
+            <option value="Super Deluxe Luxury Room">Super Deluxe Luxury Room</option>
+            <option value="Raj Inn Royal Suite">Raj Inn Royal Suite</option>
+          </select>
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label>Check-In Date</label>
+            <input type="date" id="checkIn" required />
+          </div>
+          <div class="form-group">
+            <label>Check-Out Date</label>
+            <input type="date" id="checkOut" required />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label>Guests</label>
+            <select id="guests">
+              <option value="1 Adult">1 Adult</option>
+              <option value="2 Adults" selected>2 Adults</option>
+              <option value="2 Adults + 1 Child">2 Adults + 1 Child</option>
+              <option value="Family / Group">Family / Group</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Promo Code</label>
+            <input type="text" id="promoCode" value="ARORAS" />
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 6px; font-size: 1rem;">
+          Confirm Booking on WhatsApp →
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p class="brand-font" style="color: var(--gold-light); font-size: 1.05rem;">HOTEL RAJ INN MORADABAD</p>
+    <p>Moradabad, Uttar Pradesh • Luxury • Comfort • Hospitality</p>
+    <p>📞 <a href="tel:+919997564999">+91 99975 64999</a> | ✉️ <a href="mailto:info.rajinnmbd@gmail.com">info.rajinnmbd@gmail.com</a></p>
+    <p style="margin-top: 12px; font-size: 0.75rem; opacity: 0.7;">© 2026 Hotel Raj Inn Moradabad. Direct Booking Portal.</p>
+  </footer>
+
+  <script>
+    function selectRoom(roomName) {
+      document.getElementById('roomType').value = roomName;
+      document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function sendWhatsAppBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('guestName').value.trim();
+      const room = document.getElementById('roomType').value;
+      const checkIn = document.getElementById('checkIn').value;
+      const checkOut = document.getElementById('checkOut').value;
+      const guests = document.getElementById('guests').value;
+      const promo = document.getElementById('promoCode').value.trim();
+
+      const msg = `Hello Hotel Raj Inn Moradabad! 👑%0A%0AI would like to make a direct room reservation:%0A• *Guest Name:* ${encodeURIComponent(name)}%0A• *Room Type:* ${encodeURIComponent(room)}%0A• *Check-In:* ${checkIn}%0A• *Check-Out:* ${checkOut}%0A• *Guests:* ${encodeURIComponent(guests)}%0A• *Promo Code:* ${encodeURIComponent(promo || 'None')}%0A%0APlease share room availability and final tariff.`;
+
+      window.open(`https://wa.me/919999724817?text=${msg}`, '_blank');
+    }
+  </script>
+</body>
+</html>
